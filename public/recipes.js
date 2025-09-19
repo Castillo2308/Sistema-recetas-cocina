@@ -1,13 +1,26 @@
-// Configuración de la API
-const API_BASE_URL = '/api';
-let currentUser = null;
-let recipes = [];
-let ingredients = [];
-let currentRecipeIngredients = [];
-let editingRecipeId = null;
-let ingredientsLoaded = false;
+// ===================================
+// GESTIÓN DE RECETAS - FRONTEND
+// Maneja la creación, edición, visualización y eliminación de recetas
+// ===================================
 
-// Helpers UI
+// Configuración y variables globales
+const API_BASE_URL = '/api';              // URL base de la API
+let currentUser = null;                   // Usuario actual logueado
+let recipes = [];                         // Lista de recetas cargadas
+let ingredients = [];                     // Lista de ingredientes disponibles
+let currentRecipeIngredients = [];        // Ingredientes de la receta actual en edición
+let editingRecipeId = null;               // ID de la receta que se está editando
+let ingredientsLoaded = false;            // Flag para controlar si se cargaron los ingredientes
+
+// ===================================
+// FUNCIONES AUXILIARES DE UI
+// ===================================
+
+/**
+ * Retorna la clase CSS apropiada según el nivel de dificultad
+ * @param {string} difficulty - Nivel de dificultad
+ * @returns {string} Clase CSS correspondiente
+ */
 function getDifficultyClass(difficulty) {
     const map = {
         'Fácil': 'difficulty-easy',

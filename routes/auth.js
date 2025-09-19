@@ -1,16 +1,45 @@
-const express = require('express');
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
-const { authenticateToken, JWT_SECRET } = require('../middleware/auth');
+// ===================================
+// RUTAS DE AUTENTICACIÓN
+// Maneja el registro, login, verificación y perfil de usuarios
+// ===================================
 
+const express = require('express');        // Framework de rutas
+const jwt = require('jsonwebtoken');       // Manejo de tokens JWT
+const User = require('../models/User');    // Modelo de usuario
+const { authenticateToken } = require('../middleware/auth'); // Middleware de autenticación
+
+// Crear router de Express
 const router = express.Router();
 
-// Helper para firmar token
+// Obtener la clave secreta JWT desde variables de entorno
+const JWT_SECRET = process.env.JWT_SECRET || 'tu_clave_secreta_muy_segura_2024';
+
+// ===================================
+// FUNCIÓN AUXILIAR PARA CREAR TOKENS
+// ===================================
+
+/**
+ * Genera un token JWT para un usuario
+ * @param {Object} user - Objeto del usuario
+ * @returns {String} Token JWT firmado
+ */
 function signToken(user) {
-  return jwt.sign({ userId: user._id }, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign(
+    { userId: user._id },  // Payload del token (información del usuario)
+    JWT_SECRET,            // Clave secreta para firmar
+    { expiresIn: '7d' }    // El token expira en 7 días
+  );
 }
 
-// Registrar usuario
+// ===================================
+// RUTAS DE AUTENTICACIÓN
+// ===================================
+
+/**
+ * POST /api/auth/register
+ * Registra un nuevo usuario en el sistema
+ * Crea automáticamente un token JWT para login inmediato
+ */
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password, firstName, lastName } = req.body;

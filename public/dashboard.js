@@ -1,14 +1,30 @@
-// Configuración de la API
-const API_BASE_URL = '/api';
-let currentUser = null;
+// ===================================
+// DASHBOARD - LÓGICA PRINCIPAL
+// Maneja la pantalla principal del usuario autenticado
+// ===================================
 
-// Inicialización
+// Configuración base de la API
+const API_BASE_URL = '/api';
+let currentUser = null; // Almacena datos del usuario actual
+
+// ===================================
+// INICIALIZACIÓN DE LA APLICACIÓN
+// ===================================
+
+// Se ejecuta cuando el DOM está completamente cargado
 document.addEventListener('DOMContentLoaded', function() {
-    checkAuthStatus();
-    loadDashboardData();
+    checkAuthStatus();    // Verifica que el usuario esté logueado
+    loadDashboardData();  // Carga los datos del dashboard
 });
 
-// Verificar autenticación
+// ===================================
+// FUNCIONES DE AUTENTICACIÓN
+// ===================================
+
+/**
+ * Verifica si el usuario está autenticado y tiene un token válido
+ * Redirige al login si no está autenticado
+ */
 function checkAuthStatus() {
     const token = localStorage.getItem('token');
     const user = localStorage.getItem('user');

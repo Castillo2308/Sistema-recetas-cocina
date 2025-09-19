@@ -1,22 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
+<!-- 
+    ===================================
+    PÁGINA PRINCIPAL - LANDING PAGE
+    Sistema de Recetas de Cocina
+    ===================================
+    
+    Esta es la página de bienvenida que muestra:
+    - Hero section con imagen atractiva
+    - Características principales del sistema
+    - Llamadas a la acción para registro/login
+    - Información sobre funcionalidades
+-->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Recetas de Cocina</title>
+    <!-- Estilos específicos para la landing page -->
     <link rel="stylesheet" href="landing.css">
+    <!-- Iconos de Font Awesome para mejorar la UI -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- Header Navigation -->
+    <!-- ===================================
+         HEADER - BARRA DE NAVEGACIÓN SUPERIOR
+         Contiene logo y botones de autenticación
+         =================================== -->
     <header class="header">
         <nav class="navbar">
             <div class="nav-container">
+                <!-- Logo y nombre de la aplicación -->
                 <div class="nav-brand">
-                    <i class="fas fa-utensils"></i>
+                    <i class="fas fa-utensils"></i> <!-- Icono de utensilios de cocina -->
                     <span>Recetas de Cocina</span>
                 </div>
                 
+                <!-- Botones de autenticación para usuarios no logueados -->
                 <div class="nav-auth">
                     <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
                     <a href="register.html" class="btn btn-primary">Registrarse</a>
@@ -25,9 +44,14 @@
         </nav>
     </header>
 
-    <!-- Main Content -->
+    <!-- ===================================
+         CONTENIDO PRINCIPAL DE LA PÁGINA
+         =================================== -->
     <main class="main-content">
-        <!-- Hero Section -->
+        <!-- ===================================
+             SECCIÓN HERO - PRESENTACIÓN PRINCIPAL
+             Imagen atractiva + mensaje principal + CTAs
+             =================================== -->
         <section class="hero">
             <div class="hero-content">
                 <h1 class="hero-title">Descubre el Mundo de la Cocina</h1>
@@ -85,10 +109,14 @@
             </div>
         </section>
 
-        <!-- Features Section -->
+        <!-- ===================================
+             SECCIÓN DE CARACTERÍSTICAS
+             Muestra las funcionalidades principales del sistema
+             =================================== -->
         <section class="features">
             <div class="container">
                 <h2 class="section-title">¿Por qué elegir nuestro sistema?</h2>
+                <!-- Grid responsive con las características principales -->
                 <div class="features-grid">
                     <div class="feature-card">
                         <div class="feature-icon">
